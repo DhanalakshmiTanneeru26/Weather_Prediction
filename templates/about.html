@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About - Weather App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="about-bg">
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-left">Weather App</div>
+            <div class="nav-right">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('weather') }}">Weather</a>
+                <a href="{{ url_for('about') }}">About</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </nav>
+
+        <div class="card">
+            <h1>About This Weather App</h1>
+            <p>This weather app allows users to check the current weather conditions for any city around the world.</p>
+            <p>Powered by the <strong>OpenWeatherMap API</strong>, it provides live temperature, weather conditions, humidity, and wind speed data.</p>
+            <p>Built with <strong>Flask</strong> for the backend and responsive, modern HTML/CSS for the frontend.</p>
+            <p>Designed with a clean and intuitive user interface to ensure an easy and pleasant experience for users.</p>
+        </div>
+    </div>
+</body>
+</html>

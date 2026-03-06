@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Forecast - Home</title>
+    <style>
+        body.home-bg {
+            background-image: url('https://media.istockphoto.com/photos/weather-forecast-picture-id477110708?k=20&m=477110708&s=612x612&w=0&h=siFKvKxvZuoxGLRyhyk467lUidPehYoMM_Cd9Jpbj3c=');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px 40px;
+        }
+
+        nav .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .main-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: calc(100vh - 100px);
+            padding: 0 80px;
+        }
+
+        .left {
+            max-width: 500px;
+        }
+
+        .left h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .left p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .left .btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 24px;
+            font-size: 16px;
+            border: 1px solid white;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .left .btn:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .right img {
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body class="home-bg">
+    <nav>
+        <div class="logo">🌤️ WeatherApp</div>
+        <div>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <a href="{{ url_for('weather') }}">Weather</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="left">
+            <h1>Weather Forecast</h1>
+            <p>Welcome to our Weather Forecast App — your go-to source for real-time climate updates. 
+               Simply enter your city to get accurate temperature, condition, humidity, and wind data. 
+               Plan your day with confidence, wherever you are in the world!</p>
+            <a class="btn" href="{{ url_for('weather') }}">Read More</a>
+        </div>
+        <div class="right">
+            <!-- Optional image can go here -->
+        </div>
+    </div>
+</body>
+</html>

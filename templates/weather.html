@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+    <style>
+        body.weather-bg {
+            background-image: url('https://media.istockphoto.com/photos/weather-forecast-picture-id477110708?k=20&m=477110708&s=612x612&w=0&h=siFKvKxvZuoxGLRyhyk467lUidPehYoMM_Cd9Jpbj3c=');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: Arial, sans-serif;
+            color: white;
+            padding: 30px;
+        }
+
+        .weather-form {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .weather-result {
+            background-color: rgba(42, 41, 41, 0.55);
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            margin: auto;
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+        }
+
+        .weather-result h2 {
+            color: #ffffff;
+            margin: 0 0 10px 0;
+            text-shadow: 0 2px 6px rgba(42, 40, 40, 0.7);
+        }
+    </style>
+</head>
+<body class="weather-bg">
+
+    <div class="weather-form">
+        <form method="POST">
+            <input type="text" name="city" placeholder="Enter city name" required>
+            <button type="submit">Get Weather</button>
+        </form>
+    </div>
+
+    {% if weather %}
+        {% if weather.error %}
+            <p style="color: red;">{{ weather.error }}</p>
+        {% else %}
+            <div class="weather-result">
+                <h2>Weather in {{ weather.city }}</h2>
+                <p>Temperature: {{ weather.temp }} °C</p>
+                <p>Description: {{ weather.condition }}</p>
+                <p>Humidity: {{ weather.humidity }}%</p>
+                <p>Wind Speed: {{ weather.wind }} m/s</p>
+            </div>
+        {% endif %}
+    {% endif %}
+
+</body>
+</html>

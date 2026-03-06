@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+    <!-- Font Awesome CDN for eye icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ---------- PAGE BACKGROUND ---------- */
+        body {
+            margin: 0;
+            padding: 0;
+            background-image: url("https://images.pexels.com/photos/1118873/pexels-photo-1118873.jpeg");
+            background-size: cover;
+            background-position: center;
+            font-family: Arial, sans-serif;
+        }
+
+        /* ---------- LOGIN BOX ---------- */
+        .login-container {
+            width: 320px;
+            margin: 100px auto;
+            background-color: rgba(191, 223, 242, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .login-container h2 {
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        /* ---------- INPUT & BUTTON ---------- */
+        input, button {
+            width: 100%;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 5px;
+            border: 2px solid green;     /* ✅ green border */
+            outline: none;
+        }
+
+        /* Green highlight on input focus */
+        input:focus {
+            border-color: #0b8f0b;
+            box-shadow: 0 0 8px rgba(0, 128, 0, 0.4);
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+            transform: scale(1.2);
+        }
+
+        button {
+            background-color: #0288d1;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0277bd;
+        }
+
+        /* ---------- LINKS ---------- */
+        a {
+            display: block;
+            margin-top: 10px;
+            color: #20201d;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .logout-link {
+            margin-top: 15px;
+            font-size: 14px;
+            color: darkred;
+        }
+
+        /* ---------- PASSWORD ICON ---------- */
+        .password-container {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #444;
+        }
+
+        /* ---------- ERROR MESSAGE ---------- */
+        .error-message {
+            color: red;
+            margin-top: -5px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        /* ---------- RESPONSIVE ----------- */
+
+        @media (max-width: 480px) {
+            .login-container {
+                width: 90%;
+                margin-top: 60px;
+                padding: 20px;
+            }
+
+            input, button {
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .login-container {
+                width: 92%;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .login-container {
+                width: 95%;
+                padding: 15px;
+            }
+
+            input, button {
+                font-size: 14px;
+                padding: 8px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <h2>Login</h2>
+
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <input type="text" name="username" placeholder="Username" required>
+
+            <div class="password-container">
+                <input type="password" name="password" id="password" placeholder="Password" required>
+                <i class="fa-solid fa-eye toggle-password" onclick="togglePassword()" id="toggleIcon"></i>
+            </div>
+
+            <label>
+                <input type="checkbox" name="remember"> Remember Me
+            </label>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <a href="{{ url_for('register') }}">Don't have an account? Register</a>
+        <a href="{{ url_for('forgot_password') }}">Forgot Password?</a>
+        <a class="logout-link" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passField = document.getElementById("password");
+            const toggleIcon = document.getElementById("toggleIcon");
+
+            if (passField.type === "password") {
+                passField.type = "text";
+                toggleIcon.classList.remove("fa-eye");
+                toggleIcon.classList.add("fa-eye-slash");
+            } else {
+                passField.type = "password";
+                toggleIcon.classList.remove("fa-eye-slash");
+                toggleIcon.classList.add("fa-eye");
+            }
+        }
+    </script>
+
+</body>
+</html>

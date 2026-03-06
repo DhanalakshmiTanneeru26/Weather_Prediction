@@ -1,0 +1,329 @@
+/* -------------------------
+   BASE STYLES
+-------------------------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color:rgb(32, 31, 31);
+    background: linear-gradient(to right, #85d2dc, #ffffff);
+}
+
+/* PAGE BACKGROUND IMAGES */
+body.home-bg,
+body.about-bg,
+body.contact-bg,
+body.weather-bg {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Backgrounds */
+body.home-bg {
+    background-image: url('/static/images/bg-home.jpg');
+    max-height: 100%;
+
+}
+
+body.about-bg {
+    background-image: url('https://sm.mashable.com/mashable_in/image/default/uploads252fcard252fimage252f1544055252f15a40f44-eee9-4926-af_rp4f.jpg');
+}
+
+body.contact-bg {
+    background-image: url('https://www.pixelstalk.net/wp-content/uploads/2016/07/Weather-Desktop-Image-Download-Free.jpg');
+}
+
+body.weather-bg {
+    background-image: url('https://static.vecteezy.com/system/resources/thumbnails/047/066/443/small_2x/pastel-colored-sky-with-soft-fluffy-clouds-photo.jpg');
+}
+
+/* -------------------------
+   CONTAINER
+-------------------------- */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* -------------------------
+   NAVBAR
+-------------------------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1486d2;
+    padding: 15px 30px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.nav-left {
+    font-size: 22px;
+    font-weight: 600;
+    color: white;
+}
+
+.nav-right a {
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+    font-size: 16px;
+    color: white;
+}
+
+.nav-right {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+/* -------------------------
+   CARD
+-------------------------- */
+.card {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(197, 193, 193, 0.15);
+    margin-bottom: 30px;
+}
+
+.card h1 {
+    color:rgb(39, 36, 36);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* -------------------------
+   FORM ELEMENTS
+-------------------------- */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0 20px;
+    border: 1px solid #151414;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 30px;
+    background-color: #0288d1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0277bd;
+}
+
+/* -------------------------
+   WEATHER RESULT
+-------------------------- */
+.weather-result {
+    margin-top: 20px;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* -------------------------
+   FOOTER
+-------------------------- */
+.footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #333;
+    font-size: 14px;
+}
+
+/* ---------------------------------------------------
+   RESPONSIVE DESIGN
+---------------------------------------------------- */
+
+/* -------------------------
+   MOBILE (320px–480px)
+-------------------------- */
+
+
+
+/* Extra Small Phones – 375px */
+@media (max-width: 375px) {
+
+    body {
+        background-size: cover;
+        background-position: center;
+    }
+
+    .navbar {
+        flex-direction: column;
+        padding: 12px;
+    }
+
+    .nav-left {
+        font-size: 20px;
+    }
+
+    .nav-right a {
+        font-size: 16px;
+        margin: 6px 0;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    input,
+    textarea {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    button {
+        padding: 12px;
+        font-size: 16px;
+        width: 100%;
+    }
+}
+/* Ultra Small Phones – 320px */
+@media (max-width: 320px) {
+
+    body {
+        background-size: cover;
+        background-position: top;
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    .navbar {
+        padding: 10px;
+    }
+
+    .nav-left {
+        font-size: 18px;
+        text-align: center;
+        width: 100%;
+    }
+
+    .nav-right {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .nav-right a {
+        font-size: 14px;
+        margin: 5px 0;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    input,
+    textarea {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    button {
+        font-size: 15px;
+        padding: 10px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .nav-right {
+        margin-top: 10px;
+        flex-direction: column;
+    }
+
+    .nav-right a {
+        margin: 8px 0;
+        font-size: 18px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    input,
+    textarea {
+        font-size: 15px;
+    }
+}
+
+/* -------------------------
+   SMALL TABLETS (481px–768px)
+-------------------------- */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .nav-right {
+        margin-top: 10px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .card {
+        padding: 25px;
+    }
+}
+
+/* -------------------------
+   TABLETS & SMALL LAPTOPS (768px–1024px)
+-------------------------- */
+@media (max-width: 1024px) {
+    .container {
+        max-width: 700px;
+    }
+}
+
+/* -------------------------
+   LARGE DESKTOP (1440px+)
+-------------------------- */
+@media (min-width: 1440px) {
+    .container {
+        max-width: 1100px;
+    }
+
+    .card {
+        padding: 40px;
+    }
+}
